@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import platform
 import sys
+from importlib.metadata import distribution
 from pathlib import Path
 
 from inline_snapshot import snapshot
@@ -32,50 +33,6 @@ def test_pyinstaller_datas():
         (
             f"{site_packages}/dateparser/data/dateparser_tz_cache.pkl",
             "dateparser/data",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/INSTALLER",
-            "fastmcp/../fastmcp-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/METADATA",
-            "fastmcp/../fastmcp-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/RECORD",
-            "fastmcp/../fastmcp-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/REQUESTED",
-            "fastmcp/../fastmcp-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/WHEEL",
-            "fastmcp/../fastmcp-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/licenses/LICENSE",
-            "fastmcp/../fastmcp-3.4.17.dist-info/licenses",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/INSTALLER",
-            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/METADATA",
-            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/RECORD",
-            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/WHEEL",
-            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
-        ),
-        (
-            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/entry_points.txt",
-            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
         ),
         (
             "src/kimi_cli/CHANGELOG.md",
@@ -150,6 +107,16 @@ def test_pyinstaller_datas():
             "kimi_cli/tools/web",
         ),
     ]
+    for name in ("fastmcp", "fastmcp-slim"):
+        dist = distribution(name)
+        metadata = next(
+            file
+            for file in dist.files or ()
+            if file.name == "METADATA" and file.parent.name.endswith(".dist-info")
+        )
+        expected_datas.append(
+            (f"{site_packages}/{metadata.parent.as_posix()}", metadata.parent.name)
+        )
     if has_rg_binary:
         expected_datas.append((f"src/kimi_cli/deps/bin/{rg_binary}", "kimi_cli/deps/bin"))
 

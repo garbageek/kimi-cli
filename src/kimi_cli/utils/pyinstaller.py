@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
 
 from kimi_cli.cli._lazy_group import LazySubcommandGroup
 
@@ -36,11 +36,7 @@ datas = (
         "dateparser",
         includes=["**/*.pkl"],
     )
-    + collect_data_files(
-        "fastmcp",
-        includes=[
-            "../fastmcp-*.dist-info/*",
-            "../fastmcp_slim-*.dist-info/*",
-        ],
-    )
+    # Preserve both the compatibility distribution and actual runtime metadata.
+    + copy_metadata("fastmcp")
+    + copy_metadata("fastmcp-slim")
 )
