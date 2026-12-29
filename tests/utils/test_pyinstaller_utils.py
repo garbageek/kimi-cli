@@ -34,32 +34,48 @@ def test_pyinstaller_datas():
             "dateparser/data",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/INSTALLER",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/INSTALLER",
+            "fastmcp/../fastmcp-3.4.17.dist-info",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/METADATA",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/METADATA",
+            "fastmcp/../fastmcp-3.4.17.dist-info",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/RECORD",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/RECORD",
+            "fastmcp/../fastmcp-3.4.17.dist-info",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/REQUESTED",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/REQUESTED",
+            "fastmcp/../fastmcp-3.4.17.dist-info",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/WHEEL",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/WHEEL",
+            "fastmcp/../fastmcp-3.4.17.dist-info",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/entry_points.txt",
-            "fastmcp/../fastmcp-3.2.4.dist-info",
+            f"{site_packages}/fastmcp/../fastmcp-3.4.17.dist-info/licenses/LICENSE",
+            "fastmcp/../fastmcp-3.4.17.dist-info/licenses",
         ),
         (
-            f"{site_packages}/fastmcp/../fastmcp-3.2.4.dist-info/licenses/LICENSE",
-            "fastmcp/../fastmcp-3.2.4.dist-info/licenses",
+            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/INSTALLER",
+            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
+        ),
+        (
+            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/METADATA",
+            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
+        ),
+        (
+            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/RECORD",
+            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
+        ),
+        (
+            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/WHEEL",
+            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
+        ),
+        (
+            f"{site_packages}/fastmcp/../fastmcp_slim-3.4.17.dist-info/entry_points.txt",
+            "fastmcp/../fastmcp_slim-3.4.17.dist-info",
         ),
         (
             "src/kimi_cli/CHANGELOG.md",

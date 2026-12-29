@@ -38,6 +38,9 @@ datas = (
     )
     + collect_data_files(
         "fastmcp",
-        includes=["../fastmcp-*.dist-info/*"],
+        includes=[
+            "../fastmcp-*.dist-info/*",
+            "../fastmcp_slim-*.dist-info/*",
+        ],
     )
 )
